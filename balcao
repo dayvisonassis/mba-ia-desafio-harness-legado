@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Comando único do ambiente do Balcão, por cópia (clone ou worktree).
+#   ./balcao up | down [--apagar-dados] | status | gates [--only G1,G2]
+# O trabalho é feito por scripts/balcao.mjs (só módulos do Node, roda num clone limpo).
+set -e
+DIR=$(cd "$(dirname "$0")" && pwd -P)
+if ! command -v node >/dev/null 2>&1; then
+  echo "ERRO: Node.js não encontrado no PATH (o Balcão precisa do Node.js 22 ou mais novo)." >&2
+  exit 1
+fi
+exec node "$DIR/scripts/balcao.mjs" "$@"

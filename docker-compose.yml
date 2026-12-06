@@ -5,8 +5,10 @@ services:
       POSTGRES_USER: balcao
       POSTGRES_PASSWORD: balcao
       POSTGRES_DB: balcao
+    # ./balcao up roda com um projeto por cópia (-p balcao-<cópia>) e escolhe a porta da cópia
+    # em BALCAO_DB_PORT; o volume ganha o nome do projeto, então cada cópia tem o seu banco.
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${BALCAO_DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 

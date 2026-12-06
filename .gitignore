@@ -1,3 +1,5 @@
 node_modules
 .env
 dist
+# estado de cada cópia, gerado por ./balcao up: portas, PIDs, logs e anexos
+.balcao/
