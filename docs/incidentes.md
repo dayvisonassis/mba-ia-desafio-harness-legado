@@ -53,3 +53,23 @@ script ou documento) que impede que ele se repita. O hash aponta para o commit d
   de recomendar `npm uninstall` na correção da G10 (`ca2d550`). A remoção do `lodash` foi refeita
   assim: duas entradas a menos no lockfile e nenhuma outra linha mudada.
 - Commit: `0145cfb` (e `ca2d550`)
+
+## 4. Os gates só olhavam TypeScript, e erro assíncrono em teste saía sem o arquivo
+
+- Data: 2026-12-06
+- Agente: Claude Code (Claude Opus 5.5), ao construir os gates; achado por um agente revisor
+  (Claude Opus 5.5) na revisão independente da entrega
+- O que aconteceu: o agente configurou o ESLint e o knip só para `.ts`/`.tsx`, e o G3 só lia o
+  relatório JSON do vitest. Três famílias de violação escapavam, todas plausíveis num kit de
+  corretor: (1) um `.js`, `.jsx` ou `.mjs` em `api/src` ou `web/src` com variável sem uso,
+  `process.env`/`import.meta.env` ou sem uso nenhum passava com os gates verdes (G2, G5 e G10);
+  (2) um teste com promessa rejeitada sem `await`, ou `throw`/`expect` dentro de `setTimeout`,
+  derrubava o vitest, mas o JSON dizia que tudo passou e a lista saía só com
+  `G3 (a ferramenta não rodou)`, sem o arquivo; (3) `optionalDependencies` sem uso passava. O kit
+  do desafio e as 41 variantes do próprio agente não pegaram nada disso: todas eram `.ts`.
+- Mudança no harness: o ESLint aplica as regras (inclusive G5 e G11) a
+  `.ts .tsx .mts .cts .js .jsx .mjs .cjs`, com `no-undef` e os globais do Node e do navegador nos
+  arquivos JS; os `knip.json` cobrem as mesmas extensões; o G3 roda também o repórter padrão do
+  vitest e aponta o arquivo de origem de erro não tratado; `optionalDependencies` e
+  `peerDependencies` viram violação da G10; 7 variantes novas cobrem esses casos (48 no total).
+- Commit: `1d7b426`

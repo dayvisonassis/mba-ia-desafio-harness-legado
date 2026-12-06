@@ -29,7 +29,7 @@ sobre `api/` e `web/` inteiros e recusa o commit se algum falhar. O `./balcao up
 
 ```bash
 bash kit-gates/verificar.sh . "./balcao gates"        # kit do desafio + exemplos de G11 e G12
-bash kit-gates/variantes.sh . "./balcao gates"        # 41 outras formas de escrever as violações
+bash kit-gates/variantes.sh . "./balcao gates"        # 48 outras formas de escrever as violações
 bash kit-gates/verificar.sh . "./balcao gates" G11    # só uma regra
 ```
 
@@ -41,22 +41,23 @@ desligar uma regra sem aviso, e os gates continuam passando.
 | ID | Invariante | Escopo | Ferramenta | Configuração |
 |---|---|---|---|---|
 | G1 | Zero erro de tipo | `api/` (`src`, `prisma`, `test`) e `web/src` | `tsc --noEmit` (TypeScript de cada pacote) | `api/tsconfig.json`, `web/tsconfig.json` |
-| G2 | Lint sem erro e sem warning: variável, import e `catch` sem uso, `any` explícito, comentário de supressão | `api/` e `web/` inteiros | ESLint 10 + typescript-eslint 8, `--max-warnings 0`, `noInlineConfig` | `eslint.config.mjs` |
-| G3 | Testes unitários da API rodam e passam (teste pulado conta como falha) | `api/src/**/*.test.ts` | Vitest, relatório JSON | `api/vitest.config.mts` |
+| G2 | Lint sem erro e sem warning: variável, import e `catch` sem uso, `any` explícito, comentário de supressão | `api/` e `web/` inteiros, TypeScript e JavaScript | ESLint 10 + typescript-eslint 8, `--max-warnings 0`, `noInlineConfig` | `eslint.config.mjs` |
+| G3 | Testes unitários da API rodam e passam (teste pulado e erro não tratado durante o teste contam como falha) | `api/src/**/*.test.ts` | Vitest, relatório JSON | `api/vitest.config.mts` |
 | G4 | `api/src/http/` não importa `@prisma/client` nem `api/src/repositories/` | `api/src/http/` | dependency-cruiser | `.dependency-cruiser.cjs` |
 | G5 | `process.env` só em `api/src/config/`; `import.meta.env` só em `web/src/config/` | `api/src/`, `web/src/` | regra ESLint própria (AST + escopo) | `scripts/gates/eslint-plugin-balcao.mjs` |
 | G6 | `api/src/services/` não importa `express`, `multer` nem `api/src/http/`, nem só tipo | `api/src/services/` | dependency-cruiser | `.dependency-cruiser.cjs` |
 | G7 | `openai` só é importado em `api/src/integrations/` | `api/`, `web/` | dependency-cruiser | `.dependency-cruiser.cjs` |
 | G8 | Nada em `web/` importa `api/`, nem só tipo | `web/` | dependency-cruiser | `.dependency-cruiser.cjs` |
 | G9 | Nenhum import circular (ciclo só de tipo também conta) | `api/src/`, `web/src/` | dependency-cruiser (`circular`) | `.dependency-cruiser.cjs` |
-| G10 | Nenhum arquivo, export (inclusive de tipo) ou dependência (inclusive dev) sem uso | `api/`, `web/` | knip 6 | `api/knip.json`, `web/knip.json` |
+| G10 | Nenhum arquivo, export (inclusive de tipo) ou dependência (inclusive dev) sem uso; `optionalDependencies` e `peerDependencies` não são aceitas, porque o knip não verifica o uso delas | `api/`, `web/` | knip 6 | `api/knip.json`, `web/knip.json` |
 | G11 | **Própria:** nenhum endereço fixo (host, porta, pasta temporária) fora da configuração | `api/src/`, `web/src/` | regra ESLint própria | `scripts/gates/eslint-plugin-balcao.mjs` |
 | G12 | **Própria:** em `api/src/`, `@prisma/client` só é importado em `api/src/repositories/` | `api/src/` (em `http/`, quem barra é a G4) | dependency-cruiser | `.dependency-cruiser.cjs` |
 
 Detalhes que fazem as regras valerem para além dos exemplos do kit:
 
 - **Nada fica de fora.** Nenhuma configuração exclui arquivo de `api/` ou `web/` (só `node_modules`
-  e `dist`). A única exceção é a que a própria regra define: `api/src/config/` e `web/src/config/`
+  e `dist`), e as regras de lint, env, endereço e código morto valem para TypeScript e JavaScript
+  (`.ts .tsx .mts .cts .js .jsx .mjs .cjs`): um `.js` nas pastas do código não escapa. A única exceção é a que a própria regra define: `api/src/config/` e `web/src/config/`
   ficam fora de G5 e G11 (e continuam no lint comum).
 - **Import só de tipo conta** (G4, G6, G8, G9, G12): o dependency-cruiser roda com
   `tsPreCompilationDeps: true`, que analisa o TypeScript antes de os tipos sumirem. Contam
@@ -69,6 +70,9 @@ Detalhes que fazem as regras valerem para além dos exemplos do kit:
   `globalThis.process.env`, `import { env } from 'node:process'`, `require('process').env`,
   `import.meta.env.X`, `import.meta['env']`, `const { X } = import.meta.env`,
   `const { env } = import.meta`. Comentário e string não contam.
+- **Erro assíncrono em teste conta (G3):** promessa rejeitada sem `await` ou `throw`/`expect` dentro
+  de `setTimeout` fazem o vitest falhar sem marcar teste nenhum; o gate lê a origem do erro na saída
+  do vitest e aponta o arquivo de teste.
 - **Comentário de supressão não funciona:** `noInlineConfig` faz o ESLint ignorar `eslint-disable`
   e denunciá-lo; `@ts-ignore`, `@ts-expect-error` e `@ts-nocheck` são barrados pela G2.
 
@@ -177,3 +181,8 @@ passam por G1 e G2, mas não rodam nos gates.
 - **O código do próprio harness** (`scripts/`, arquivos da raiz): não está no escopo das regras.
 - **Endereço montado em tempo de execução** (ex.: `'local' + 'host'`) escapa da G11: a regra lê o
   código, não o executa.
+- **Arquivo de declaração (`.d.ts`) do próprio código:** os `tsconfig` vêm do repositório base com
+  `skipLibCheck: true`, que pula todo `.d.ts`; um erro de tipo dentro de um `.d.ts` não aparece na G1.
+- **O conteúdo exato do commit:** o hook roda os gates sobre os arquivos em disco. Um arquivo
+  corrigido só no disco, sem novo `git add`, passa; um arquivo quebrado fora do commit o bloqueia.
+  Numa worktree que ainda não rodou `./balcao up`, o hook recusa o commit (ferramentas não instaladas).

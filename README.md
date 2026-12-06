@@ -140,10 +140,11 @@ rm api/src/jobs/conta-triagens.ts
 ```
 
 **Provas:** `bash kit-gates/verificar.sh . "./balcao gates"` roda o kit do desafio (G1 a G10) e os
-exemplos das regras próprias; `bash kit-gates/variantes.sh . "./balcao gates"` roda 41 outras
+exemplos das regras próprias; `bash kit-gates/variantes.sh . "./balcao gates"` roda 48 outras
 formas de escrever as mesmas violações (import só de tipo, `export ... from`, `require`, `import()`
 dinâmico, `process['env']`, desestruturação de `import.meta.env`, ciclo de três arquivos, ciclo só
-de tipo, export de tipo sem uso, teste pulado...). Todas saem `barrada`.
+de tipo, export de tipo sem uso, teste pulado, promessa sem `await` em teste, `.js` e `.jsx` nas
+pastas do código...). Todas saem `barrada`.
 
 ## Decisões
 
