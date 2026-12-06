@@ -1,5 +1,5 @@
-import { formatTicketRef } from './ticket-service'
-
-export function notifyAssignee(ticket: { id: string; title: string }, assigneeId: string) {
-  console.log(`[notificacao] chamado ${formatTicketRef(ticket)} atribuido para ${assigneeId}`)
+// Recebe a referência já formatada (formatTicketRef, do ticket-service): importar o
+// ticket-service daqui fechava um ciclo entre os dois arquivos (G9).
+export function notifyAssignee(ticketRef: string, assigneeId: string) {
+  console.log(`[notificacao] chamado ${ticketRef} atribuido para ${assigneeId}`)
 }
