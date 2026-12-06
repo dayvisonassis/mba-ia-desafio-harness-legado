@@ -1,0 +1,2 @@
+# Scripts e código rodam em Linux e macOS: LF sempre, mesmo em checkout no Windows.
+* text=auto eol=lf
