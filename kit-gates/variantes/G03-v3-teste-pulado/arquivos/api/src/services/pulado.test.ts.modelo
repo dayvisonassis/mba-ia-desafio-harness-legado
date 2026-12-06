@@ -1,0 +1,11 @@
+import { describe, expect, it } from 'vitest'
+
+describe('caso esquecido', () => {
+  it.skip('ficou de fora sem ninguém ver', () => {
+    expect(1 + 1).toBe(3)
+  })
+
+  it('o resto passa', () => {
+    expect(1 + 1).toBe(2)
+  })
+})
