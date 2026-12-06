@@ -136,7 +136,7 @@ fora das pastas verificadas.
 | G7 | Chamadas à OpenAI ficam em `api/src/integrations/ai-client.ts`; o serviço chama a função exportada. |
 | G8 | O front declara os tipos do contrato HTTP em `web/src/api/`. |
 | G9 | Mova o que é compartilhado para um módulo de baixo (ex.: `domain/`) ou passe o valor como parâmetro (ex.: `notifyAssignee` recebe a referência já formatada). |
-| G10 | Apague o que não é usado; tire o `export` do que só é usado no próprio arquivo; dependência sem uso sai com `npm uninstall <pacote>` dentro do pacote (e o lockfile vai junto no commit). |
+| G10 | Apague o que não é usado; tire o `export` do que só é usado no próprio arquivo. Dependência sem uso: apague só as entradas dela no `package.json` e no `package-lock.json` (as dela e as de dependências que só ela usava) e rode `./balcao up`, cujo `npm ci` recusa lockfile fora de sincronia. Não use `npm install`/`npm uninstall`: reescrevem metadados do lockfile inteiro (ex.: `"peer": true`). |
 | G11 | Ponha o valor na configuração (`api/src/config/`, `web/src/config/`); o `./balcao up` gera os valores da cópia nos `.env`. |
 | G12 | Crie ou use um repositório em `api/src/repositories/` e chame-o por um serviço. |
 
