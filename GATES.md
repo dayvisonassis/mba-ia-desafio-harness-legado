@@ -29,7 +29,7 @@ sobre `api/` e `web/` inteiros e recusa o commit se algum falhar. O `./balcao up
 
 ```bash
 bash kit-gates/verificar.sh . "./balcao gates"        # kit do desafio + exemplos de G11 e G12
-bash kit-gates/variantes.sh . "./balcao gates"        # 40 outras formas de escrever as violações
+bash kit-gates/variantes.sh . "./balcao gates"        # 41 outras formas de escrever as violações
 bash kit-gates/verificar.sh . "./balcao gates" G11    # só uma regra
 ```
 

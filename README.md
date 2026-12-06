@@ -167,7 +167,7 @@ repetida em três arquivos do front e anexos em `/tmp/balcao/uploads`. Agora:
 - o `npm ci` substituiu o `npm install`, que reescrevia os `package-lock.json`.
 
 **Como as violações que já existiam foram corrigidas.** Primeiro as regras, depois o código: os
-gates acenderam 40 violações (G2, G4, G5, G6, G7, G8, G9, G10, G12) e a correção seguiu a saída
+gates acenderam cerca de 50 violações (G2, G4, G5, G6, G7, G8, G9, G10, G12) e a correção seguiu a saída
 deles, com a caixa-preta como cinto de segurança (51 testes passando antes e depois):
 
 - G4: as rotas passaram a falar só com serviços. `api/src/services/container.ts` monta os serviços
