@@ -138,8 +138,14 @@ async function gateTests() {
     const data = JSON.parse(fs.readFileSync(report, 'utf8'))
     const found = []
     for (const file of data.testResults || []) {
+      const assertions = file.assertionResults || []
+      // Teste pulado (.skip, .todo, ou os outros quando há um .only) não "passa": não rodou.
+      const skipped = assertions.filter((a) => ['skipped', 'pending', 'todo', 'disabled'].includes(a.status))
+      if (skipped.length) {
+        found.push({ id: 'G3', file: rel(apiDir, file.name), detail: `teste pulado: ${skipped.map((a) => a.title).join('; ')}` })
+      }
       if (file.status === 'passed') continue
-      const failed = (file.assertionResults || []).filter((a) => a.status === 'failed').map((a) => a.title)
+      const failed = assertions.filter((a) => a.status === 'failed').map((a) => a.title)
       const why = failed.length ? `falhou: ${failed.join('; ')}` : `não carregou: ${(file.message || '').split('\n')[0]}`
       found.push({ id: 'G3', file: rel(apiDir, file.name), detail: why })
     }
