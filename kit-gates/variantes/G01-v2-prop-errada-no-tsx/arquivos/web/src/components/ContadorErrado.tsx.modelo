@@ -1,0 +1,3 @@
+export function ContadorErrado({ total }: { total: number }) {
+  return <span>{total.toFixed('2')}</span>
+}

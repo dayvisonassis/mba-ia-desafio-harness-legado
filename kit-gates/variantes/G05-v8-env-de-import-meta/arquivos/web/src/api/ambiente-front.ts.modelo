@@ -1,0 +1,5 @@
+const { env } = import.meta
+
+export function ehProducao(): boolean {
+  return env.PROD
+}

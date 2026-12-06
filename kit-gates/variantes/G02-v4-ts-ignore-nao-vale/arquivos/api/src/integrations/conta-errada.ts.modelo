@@ -1,0 +1,5 @@
+export function contaErrada(): number {
+  // @ts-ignore
+  const total: number = 'dez'
+  return total
+}

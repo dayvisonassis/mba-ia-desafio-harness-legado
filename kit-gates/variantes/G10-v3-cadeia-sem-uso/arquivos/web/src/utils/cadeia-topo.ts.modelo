@@ -1,0 +1,5 @@
+import { base } from './cadeia-base'
+
+export function topo(): number {
+  return base() + 1
+}

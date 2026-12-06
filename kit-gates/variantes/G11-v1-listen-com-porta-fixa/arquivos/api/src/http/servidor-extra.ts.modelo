@@ -1,0 +1,5 @@
+import express from 'express'
+
+export function subirServidorExtra(): void {
+  express().listen(4000)
+}

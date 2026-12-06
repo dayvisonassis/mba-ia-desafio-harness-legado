@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'
+import { arredondarPara } from './arredondamento'
+
+describe('arredondarPara', () => {
+  it('arredonda nas casas pedidas', () => {
+    expect(arredondarPara(1.236, 2)).toBe(1.24)
+  })
+})

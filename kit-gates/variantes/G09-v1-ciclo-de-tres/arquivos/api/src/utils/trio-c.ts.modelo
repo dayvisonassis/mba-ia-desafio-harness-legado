@@ -1,0 +1,5 @@
+import { passoA } from './trio-a'
+
+export function passoC(n: number): number {
+  return n <= 0 ? 0 : passoA(n - 1)
+}

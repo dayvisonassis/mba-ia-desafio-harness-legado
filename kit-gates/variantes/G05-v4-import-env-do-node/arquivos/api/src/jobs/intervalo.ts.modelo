@@ -1,0 +1,5 @@
+import { env } from 'node:process'
+
+export function intervalo(): number {
+  return Number(env.TRIAGE_INTERVAL_MS)
+}

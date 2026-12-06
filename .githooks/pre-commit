@@ -1,0 +1,16 @@
+#!/bin/sh
+# Hook de pre-commit do Balcão. Ativado por ./balcao up (git config core.hooksPath .githooks).
+#
+# Roda, sobre api/ e web/ inteiros (não só os arquivos do commit):
+#   G1  tipos  (tsc --noEmit em api/ e web/)
+#   G2  lint   (ESLint, zero erro e zero warning; inclui G5 e G11, que saem da mesma rodada)
+# e recusa o commit se algum falhar. Os gates completos: ./balcao gates.
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit: Node.js não encontrado no PATH; o commit foi recusado." >&2
+  exit 1
+fi
+node scripts/gates/run.mjs --only G1,G2,G5,G11 || {
+  echo "" >&2
+  echo "pre-commit: commit recusado pelos gates de tipo e lint. Corrija (veja GATES.md) e tente de novo." >&2
+  exit 1
+}

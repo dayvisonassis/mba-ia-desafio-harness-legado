@@ -1,0 +1,1 @@
+export const dobroTexto = (valor: number): string => valor * 2

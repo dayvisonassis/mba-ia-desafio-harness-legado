@@ -1,0 +1,5 @@
+import { type Role } from '../../../api/src/domain/ticket'
+
+export function ehAdmin(papel: Role): boolean {
+  return papel === 'admin'
+}

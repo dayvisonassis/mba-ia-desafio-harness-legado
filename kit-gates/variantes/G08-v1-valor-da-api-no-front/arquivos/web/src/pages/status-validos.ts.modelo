@@ -1,0 +1,5 @@
+import { TICKET_STATUSES } from '../../../api/src/domain/ticket'
+
+export function statusValidos(): string[] {
+  return [...TICKET_STATUSES]
+}

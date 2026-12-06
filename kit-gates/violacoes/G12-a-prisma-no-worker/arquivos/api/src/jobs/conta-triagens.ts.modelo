@@ -1,0 +1,7 @@
+import { PrismaClient } from '@prisma/client'
+
+const banco = new PrismaClient()
+
+export async function contarTriagensFalhas(): Promise<number> {
+  return banco.ticket.count({ where: { triageStatus: 'failed' } })
+}

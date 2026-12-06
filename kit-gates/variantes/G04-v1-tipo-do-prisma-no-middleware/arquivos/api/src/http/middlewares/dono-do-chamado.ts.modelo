@@ -1,0 +1,5 @@
+import type { Ticket } from '@prisma/client'
+
+export function donoDoChamado(chamado: Ticket): string {
+  return chamado.customerId
+}

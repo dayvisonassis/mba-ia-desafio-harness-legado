@@ -1,0 +1,6 @@
+export type Sobra = { valor: number }
+
+export function arredondarPara(valor: number, casas: number): number {
+  const fator = 10 ** casas
+  return Math.round(valor * fator) / fator
+}

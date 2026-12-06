@@ -1,0 +1,5 @@
+import * as usuarios from '../../repositories/user-repository'
+
+export function repositorioDeUsuarios(): unknown {
+  return usuarios.userRepository
+}

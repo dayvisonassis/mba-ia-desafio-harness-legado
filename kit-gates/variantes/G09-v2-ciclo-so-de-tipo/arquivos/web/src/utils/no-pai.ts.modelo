@@ -1,0 +1,3 @@
+import type { NoFilho } from './no-filho'
+
+export type NoPai = { nome: string; filhos: NoFilho[] }

@@ -1,0 +1,5 @@
+const { AI_MODE } = process.env
+
+export function modoAtual(): string {
+  return AI_MODE ?? 'fake'
+}

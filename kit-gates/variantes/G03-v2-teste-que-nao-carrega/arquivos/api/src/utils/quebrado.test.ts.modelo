@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'
+import { naoExiste } from './modulo-que-nao-existe'
+
+describe('módulo ausente', () => {
+  it('nem carrega', () => {
+    expect(naoExiste()).toBe(1)
+  })
+})

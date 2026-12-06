@@ -1,0 +1,5 @@
+import type OpenAI from 'openai'
+
+export function nomeDoCliente(cliente: OpenAI): string {
+  return cliente.baseURL
+}

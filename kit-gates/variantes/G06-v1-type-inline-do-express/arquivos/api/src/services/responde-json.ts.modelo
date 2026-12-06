@@ -1,0 +1,5 @@
+import { type Response } from 'express'
+
+export function respondeJson(res: Response, corpo: object): void {
+  res.json(corpo)
+}
