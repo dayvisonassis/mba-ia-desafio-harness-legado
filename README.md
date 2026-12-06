@@ -15,8 +15,9 @@ gates barra os desvios de arquitetura; um hook roda os gates antes de cada commi
 
 ## Como rodar
 
-**Pré-requisitos:** Linux ou macOS (no Windows, use o WSL), Git, Docker com Compose e Node.js 22
-ou mais novo (LTS). Nada mais: o resto roda em container ou é instalado pelo próprio comando.
+**Pré-requisitos:** Linux ou macOS (no Windows, use o WSL), Git, Docker com Compose e Node.js LTS
+(22.13 ou mais novo; testado no 24 e no 26). Nada mais: o resto roda em container ou é instalado
+pelo próprio comando.
 
 ```bash
 ./balcao up       # sobe tudo desta cópia (pode repetir sem derrubar)

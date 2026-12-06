@@ -128,7 +128,10 @@ async function gateTests() {
   const report = path.join(tmp, 'vitest.json')
   try {
     const apiDir = path.join(ROOT, 'api')
-    const r = await run([vitest, 'run', '--reporter=json', `--outputFile=${report}`], apiDir)
+    // Dois repórteres: o JSON traz o resultado de cada arquivo; o padrão traz a origem dos erros
+    // não tratados (promessa rejeitada sem await, throw/expect dentro de setTimeout), que o JSON
+    // não registra — o vitest sai com 1 e o JSON diz que tudo passou.
+    const r = await run([vitest, 'run', '--reporter=default', '--reporter=json', `--outputFile.json=${report}`], apiDir)
     if (!fs.existsSync(report)) {
       if (/No test files found/i.test(r.stdout + r.stderr)) {
         return [{ id: 'G3', file: 'api/src', detail: 'nenhum teste unitário encontrado em api/src/**/*.test.ts' }]
@@ -148,6 +151,17 @@ async function gateTests() {
       const failed = assertions.filter((a) => a.status === 'failed').map((a) => a.title)
       const why = failed.length ? `falhou: ${failed.join('; ')}` : `não carregou: ${(file.message || '').split('\n')[0]}`
       found.push({ id: 'G3', file: rel(apiDir, file.name), detail: why })
+    }
+    const output = r.stdout + r.stderr
+    for (const m of output.matchAll(/This error originated in "([^"]+)" test file/g)) {
+      found.push({ id: 'G3', file: rel(apiDir, m[1]), detail: 'erro não tratado durante o teste (promessa sem await, throw ou expect em callback)' })
+    }
+    if (r.code !== 0 && found.length === 0) {
+      // Último recurso: o arquivo de teste citado no rastro de um erro não tratado.
+      const traced = [...output.matchAll(/❯ (src\/\S+\.test\.ts):\d+/g)].map((m) => m[1])
+      for (const file of new Set(traced)) {
+        found.push({ id: 'G3', file: rel(apiDir, file), detail: 'o vitest falhou com erro rastreado até este teste' })
+      }
     }
     if (r.code !== 0 && found.length === 0) {
       throw new ToolError(`vitest saiu com código ${r.code} sem apontar arquivo:\n${lastLines(r.stdout + r.stderr)}`)
@@ -216,6 +230,15 @@ async function gateDeadCode() {
             const name = Array.isArray(sym) ? sym.map((s) => s.name).join(', ') : sym.name
             found.push({ id: 'G10', file, detail: `${type} sem uso: ${name}` })
           }
+        }
+      }
+      // O knip não verifica o uso de optionalDependencies nem de peerDependencies: o Balcão não
+      // declara nenhuma, então qualquer uma é tratada como dependência declarada sem uso
+      // verificável. Use dependencies ou devDependencies.
+      const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'))
+      for (const field of ['optionalDependencies', 'peerDependencies']) {
+        for (const name of Object.keys(manifest[field] || {})) {
+          found.push({ id: 'G10', file: `${pkg}/package.json`, dep: name, detail: `${field}: o knip não verifica o uso (${name}); declare em dependencies` })
         }
       }
       return found

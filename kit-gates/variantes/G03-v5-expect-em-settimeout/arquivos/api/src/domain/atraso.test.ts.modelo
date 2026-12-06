@@ -1,0 +1,5 @@
+import { expect, it } from 'vitest'
+
+it('confere depois', () => {
+  setTimeout(() => expect(1).toBe(2), 0)
+})

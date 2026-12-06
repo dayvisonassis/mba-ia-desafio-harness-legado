@@ -119,9 +119,14 @@ function cleanEnv(extra = {}) {
 
 // ---------------------------------------------------------------- pré-requisitos
 
+// As ferramentas fixadas nos lockfiles pedem Node 22.13+ (ESLint 10, Vite 8, Vitest 5); o
+// dependency-cruiser não declara suporte às versões ímpares (23, 25), que não são LTS.
 function checkNode() {
-  const major = Number(process.versions.node.split('.')[0])
-  if (major < 22) throw new Falha(`o Balcão precisa do Node.js 22 ou mais novo (este é o ${process.versions.node})`)
+  const [major, minor] = process.versions.node.split('.').map(Number)
+  if (major < 22 || (major === 22 && minor < 13)) {
+    throw new Falha(`o Balcão precisa do Node.js LTS 22.13 ou mais novo (este é o ${process.versions.node})`)
+  }
+  if (major % 2 === 1) warn(`Node.js ${process.versions.node} não é LTS; o Balcão foi testado no 24 e no 26`)
 }
 
 function detectCompose() {

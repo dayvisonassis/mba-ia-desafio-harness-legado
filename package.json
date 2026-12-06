@@ -4,7 +4,7 @@
   "private": true,
   "description": "Ferramentas dos gates do Balcão. Use ./balcao gates (detalhe em GATES.md).",
   "engines": {
-    "node": ">=22"
+    "node": "^22.13.0 || >=24"
   },
   "scripts": {
     "gates": "node scripts/gates/run.mjs"
@@ -13,6 +13,7 @@
     "@eslint/js": "10.0.1",
     "dependency-cruiser": "18.9.0",
     "eslint": "10.16.0",
+    "globals": "17.15.0",
     "knip": "6.53.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.74.0"

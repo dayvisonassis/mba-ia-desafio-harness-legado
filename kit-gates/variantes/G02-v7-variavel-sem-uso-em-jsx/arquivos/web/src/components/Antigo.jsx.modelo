@@ -1,0 +1,4 @@
+export function Antigo() {
+  const sobra = 1
+  return <p>antigo</p>
+}

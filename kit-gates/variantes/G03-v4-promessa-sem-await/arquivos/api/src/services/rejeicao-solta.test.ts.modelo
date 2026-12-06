@@ -1,0 +1,7 @@
+import { describe, it } from 'vitest'
+
+describe('rejeição solta', () => {
+  it('esquece o await', () => {
+    Promise.reject(new Error('falhou depois do teste'))
+  })
+})

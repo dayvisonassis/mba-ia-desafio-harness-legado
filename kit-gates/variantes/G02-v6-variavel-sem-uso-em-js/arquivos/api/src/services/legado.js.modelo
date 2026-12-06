@@ -1,0 +1,4 @@
+export function legado(valor) {
+  const sobra = 1
+  return valor
+}
